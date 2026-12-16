@@ -12,6 +12,7 @@ Accessor: `client.EvidenceApi` · Source: `src/AmazonAuditManager/Api/EvidenceAp
 - **Signature**: `BatchImportEvidenceToAssessmentControl(BatchImportEvidenceToAssessmentControlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssessmentId`, `ControlSetId`, `ControlId`
 - **Returns**: `BatchImportEvidenceToAssessmentControlResponse`
+- **Result**: `Task<ApiResult<BatchImportEvidenceToAssessmentControlResponse, BatchImportEvidenceToAssessmentControlApiError>> BatchImportEvidenceToAssessmentControlAsResult(BatchImportEvidenceToAssessmentControlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchImportEvidenceToAssessmentControlApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -33,6 +34,7 @@ Accessor: `client.EvidenceApi` · Source: `src/AmazonAuditManager/Api/EvidenceAp
 - **Signature**: `GetEvidence(GetEvidenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssessmentId`, `ControlSetId`, `EvidenceFolderId`, `EvidenceId`
 - **Returns**: `GetEvidenceResponse`
+- **Result**: `Task<ApiResult<GetEvidenceResponse, GetEvidenceError>> GetEvidenceAsResult(GetEvidenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetEvidenceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -53,6 +55,7 @@ Accessor: `client.EvidenceApi` · Source: `src/AmazonAuditManager/Api/EvidenceAp
   - required: `AssessmentId`, `ControlSetId`, `EvidenceFolderId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `GetEvidenceByEvidenceFolderResponse`
+- **Result**: `Task<ApiResult<GetEvidenceByEvidenceFolderResponse, GetEvidenceByEvidenceFolderError>> GetEvidenceByEvidenceFolderAsResult(GetEvidenceByEvidenceFolderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetEvidenceByEvidenceFolderError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -73,6 +76,7 @@ Accessor: `client.EvidenceApi` · Source: `src/AmazonAuditManager/Api/EvidenceAp
   - required: `AssessmentId`, `ControlSetId`, `ControlId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `GetEvidenceFoldersByAssessmentControlResponse`
+- **Result**: `Task<ApiResult<GetEvidenceFoldersByAssessmentControlResponse, GetEvidenceFoldersByAssessmentControlError>> GetEvidenceFoldersByAssessmentControlAsResult(GetEvidenceFoldersByAssessmentControlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetEvidenceFoldersByAssessmentControlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

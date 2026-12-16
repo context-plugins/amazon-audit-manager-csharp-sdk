@@ -56,6 +56,32 @@ public sealed class Controls
             cancellationToken);
 
     /// <summary>
+    /// Create Control
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="CreateControlResponse"/> of <see cref="CreateControlError"/> instance.</returns>
+    /// <remarks>
+    /// Creates a new custom control in Audit Manager.
+    /// </remarks>
+    public Task<ApiResult<CreateControlResponse, CreateControlError>> CreateControlAsResult(CreateControlRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/controls"),
+            [],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Post,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<CreateControlResponse>(),
+            CreateControlError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Delete Control
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -70,6 +96,32 @@ public sealed class Controls
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/controls/{controlId}"),
+            [new TemplateParam("controlId", request.ControlId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Delete,
+            EmptyBody.Instance,
+            JsonResponse.Create<IReadOnlyDictionary<string, JsonElement>>(),
+            DeleteControlError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Delete Control
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="IReadOnlyDictionary{TKey, TValue}"/> of <see cref="JsonElement"/> of <see cref="DeleteControlError"/> instance.</returns>
+    /// <remarks>
+    /// Deletes a custom control in Audit Manager. When you invoke this operation, the custom control is deleted from any frameworks or assessments that it’s currently part of. As a result, Audit Manager will stop collecting evidence for that custom control in all of your assessments. This includes assessments that you previously created before you deleted the custom control.
+    /// </remarks>
+    public Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteControlError>> DeleteControlAsResult(DeleteControlRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/controls/{controlId}"),
             [new TemplateParam("controlId", request.ControlId)],
             [],
@@ -110,6 +162,32 @@ public sealed class Controls
             cancellationToken);
 
     /// <summary>
+    /// Get Control
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="GetControlResponse"/> of <see cref="GetControlError"/> instance.</returns>
+    /// <remarks>
+    /// Gets information about a specified control.
+    /// </remarks>
+    public Task<ApiResult<GetControlResponse, GetControlError>> GetControlAsResult(GetControlRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/controls/{controlId}"),
+            [new TemplateParam("controlId", request.ControlId)],
+            [],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<GetControlResponse>(),
+            GetControlError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// List Controls
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -124,6 +202,37 @@ public sealed class Controls
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/controls"),
+            [],
+            [
+                new Param("controlType", request.ControlType),
+                new Param("nextToken", request.NextToken),
+                new Param("maxResults", request.MaxResults),
+                new Param("controlCatalogId", request.ControlCatalogId),
+            ],
+            [],
+            HttpMethod.Get,
+            EmptyBody.Instance,
+            JsonResponse.Create<ListControlsResponse>(),
+            ListControlsError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// List Controls
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="ListControlsResponse"/> of <see cref="ListControlsError"/> instance.</returns>
+    /// <remarks>
+    /// Returns a list of controls from Audit Manager.
+    /// </remarks>
+    public Task<ApiResult<ListControlsResponse, ListControlsError>> ListControlsAsResult(ListControlsRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/controls"),
             [],
             [
@@ -173,6 +282,36 @@ public sealed class Controls
             cancellationToken);
 
     /// <summary>
+    /// Update Assessment Control
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdateAssessmentControlResponse"/> of <see cref="UpdateAssessmentControlError"/> instance.</returns>
+    /// <remarks>
+    /// Updates a control within an assessment in Audit Manager.
+    /// </remarks>
+    public Task<ApiResult<UpdateAssessmentControlResponse, UpdateAssessmentControlError>> UpdateAssessmentControlAsResult(UpdateAssessmentControlRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
+            _server.Default("/assessments/{assessmentId}/controlSets/{controlSetId}/controls/{controlId}"),
+            [
+                new TemplateParam("assessmentId", request.AssessmentId),
+                new TemplateParam("controlSetId", request.ControlSetId),
+                new TemplateParam("controlId", request.ControlId),
+            ],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdateAssessmentControlResponse>(),
+            UpdateAssessmentControlError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
     /// Update Control
     /// </summary>
     /// <param name="request">The operation's inputs</param>
@@ -187,6 +326,32 @@ public sealed class Controls
         RequestOptions? requestOptions = null,
         CancellationToken cancellationToken = default) =>
         _rawClient.Execute(
+            _server.Default("/controls/{controlId}"),
+            [new TemplateParam("controlId", request.ControlId)],
+            [],
+            [new HeaderParam("Idempotency-Key", Guid.NewGuid())],
+            HttpMethod.Put,
+            JsonRequest.Create(request.Body),
+            JsonResponse.Create<UpdateControlResponse>(),
+            UpdateControlError.Response,
+            _auth.Sigv4,
+            requestOptions,
+            cancellationToken);
+
+    /// <summary>
+    /// Update Control
+    /// </summary>
+    /// <param name="request">The operation's inputs</param>
+    /// <param name="requestOptions">Per-request options that change the timeout, the number of retries, the headers, the log level or the hooks for this call</param>
+    /// <param name="cancellationToken">Cancellation token</param>
+    /// <returns>A <see cref="Task{TResult}"/> of <see cref="ApiResult{T1, T2}"/> of <see cref="UpdateControlResponse"/> of <see cref="UpdateControlError"/> instance.</returns>
+    /// <remarks>
+    /// Updates a custom control in Audit Manager.
+    /// </remarks>
+    public Task<ApiResult<UpdateControlResponse, UpdateControlError>> UpdateControlAsResult(UpdateControlRequest request,
+        RequestOptions? requestOptions = null,
+        CancellationToken cancellationToken = default) =>
+        _rawClient.ExecuteResult(
             _server.Default("/controls/{controlId}"),
             [new TemplateParam("controlId", request.ControlId)],
             [],

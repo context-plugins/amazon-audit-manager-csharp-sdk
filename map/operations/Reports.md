@@ -12,6 +12,7 @@ Accessor: `client.Reports` · Source: `src/AmazonAuditManager/Api/Reports.cs` ·
 - **Signature**: `CreateAssessmentReport(CreateAssessmentReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssessmentId`
 - **Returns**: `CreateAssessmentReportResponse`
+- **Result**: `Task<ApiResult<CreateAssessmentReportResponse, CreateAssessmentReportError>> CreateAssessmentReportAsResult(CreateAssessmentReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateAssessmentReportError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Reports` · Source: `src/AmazonAuditManager/Api/Reports.cs` ·
 - **Signature**: `DeleteAssessmentReport(DeleteAssessmentReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssessmentId`, `AssessmentReportId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DeleteAssessmentReportError>> DeleteAssessmentReportAsResult(DeleteAssessmentReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteAssessmentReportError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -50,6 +52,7 @@ Accessor: `client.Reports` · Source: `src/AmazonAuditManager/Api/Reports.cs` ·
 - **Signature**: `ListAssessmentReports(ListAssessmentReportsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListAssessmentReportsResponse`
+- **Result**: `Task<ApiResult<ListAssessmentReportsResponse, ListAssessmentReportsError>> ListAssessmentReportsAsResult(ListAssessmentReportsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAssessmentReportsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

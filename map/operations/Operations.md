@@ -12,6 +12,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
 - **Signature**: `AssociateAssessmentReportEvidenceFolder(AssociateAssessmentReportEvidenceFolderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssessmentId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, AssociateAssessmentReportEvidenceFolderError>> AssociateAssessmentReportEvidenceFolderAsResult(AssociateAssessmentReportEvidenceFolderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AssociateAssessmentReportEvidenceFolderError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -31,6 +32,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
 - **Signature**: `BatchAssociateAssessmentReportEvidence(BatchAssociateAssessmentReportEvidenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssessmentId`
 - **Returns**: `BatchAssociateAssessmentReportEvidenceResponse`
+- **Result**: `Task<ApiResult<BatchAssociateAssessmentReportEvidenceResponse, BatchAssociateAssessmentReportEvidenceError>> BatchAssociateAssessmentReportEvidenceAsResult(BatchAssociateAssessmentReportEvidenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchAssociateAssessmentReportEvidenceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -51,6 +53,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
 - **Signature**: `BatchDisassociateAssessmentReportEvidence(BatchDisassociateAssessmentReportEvidenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssessmentId`
 - **Returns**: `BatchDisassociateAssessmentReportEvidenceResponse`
+- **Result**: `Task<ApiResult<BatchDisassociateAssessmentReportEvidenceResponse, BatchDisassociateAssessmentReportEvidenceError>> BatchDisassociateAssessmentReportEvidenceAsResult(BatchDisassociateAssessmentReportEvidenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchDisassociateAssessmentReportEvidenceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -71,6 +74,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
 - **Signature**: `DisassociateAssessmentReportEvidenceFolder(DisassociateAssessmentReportEvidenceFolderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssessmentId`
 - **Returns**: `IReadOnlyDictionary<string, JsonElement>`
+- **Result**: `Task<ApiResult<IReadOnlyDictionary<string, JsonElement>, DisassociateAssessmentReportEvidenceFolderError>> DisassociateAssessmentReportEvidenceFolderAsResult(DisassociateAssessmentReportEvidenceFolderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DisassociateAssessmentReportEvidenceFolderError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -90,6 +94,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
 - **Signature**: `GetAssessmentReportUrl(GetAssessmentReportUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssessmentReportId`, `AssessmentId`
 - **Returns**: `GetAssessmentReportUrlResponse`
+- **Result**: `Task<ApiResult<GetAssessmentReportUrlResponse, GetAssessmentReportUrlError>> GetAssessmentReportUrlAsResult(GetAssessmentReportUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetAssessmentReportUrlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -110,6 +115,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
   - required: `AssessmentId`
 - **Query params (wire ← C#)**: `controlSetId` ← `ControlSetId`, `controlId` ← `ControlId`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `GetChangeLogsResponse`
+- **Result**: `Task<ApiResult<GetChangeLogsResponse, GetChangeLogsError>> GetChangeLogsAsResult(GetChangeLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetChangeLogsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -130,6 +136,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
   - required: `FileName`
 - **Query params (wire ← C#)**: `fileName` ← `FileName`
 - **Returns**: `GetEvidenceFileUploadUrlResponse`
+- **Result**: `Task<ApiResult<GetEvidenceFileUploadUrlResponse, GetEvidenceFileUploadUrlError>> GetEvidenceFileUploadUrlAsResult(GetEvidenceFileUploadUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetEvidenceFileUploadUrlError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetThrottlingException([NotNullWhen(true)] out ThrottlingException? value)` [429] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -149,6 +156,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
 - **Signature**: `GetEvidenceFolder(GetEvidenceFolderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssessmentId`, `ControlSetId`, `EvidenceFolderId`
 - **Returns**: `GetEvidenceFolderResponse`
+- **Result**: `Task<ApiResult<GetEvidenceFolderResponse, GetEvidenceFolderError>> GetEvidenceFolderAsResult(GetEvidenceFolderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetEvidenceFolderError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -169,6 +177,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
   - required: `AssessmentId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `GetEvidenceFoldersByAssessmentResponse`
+- **Result**: `Task<ApiResult<GetEvidenceFoldersByAssessmentResponse, GetEvidenceFoldersByAssessmentError>> GetEvidenceFoldersByAssessmentAsResult(GetEvidenceFoldersByAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetEvidenceFoldersByAssessmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -189,6 +198,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
   - required: `AssessmentId`, `ControlSetId`, `ControlId`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `GetEvidenceFoldersByAssessmentControlResponse`
+- **Result**: `Task<ApiResult<GetEvidenceFoldersByAssessmentControlResponse, GetEvidenceFoldersByAssessmentControl2Error>> GetEvidenceFoldersByAssessmentControl2AsResult(GetEvidenceFoldersByAssessmentControl2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetEvidenceFoldersByAssessmentControl2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -207,6 +217,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetServicesInScope(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetServicesInScopeResponse`
+- **Result**: `Task<ApiResult<GetServicesInScopeResponse, GetServicesInScopeError>> GetServicesInScopeAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetServicesInScopeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -225,6 +236,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
   - required: `Source`
 - **Query params (wire ← C#)**: `source` ← `Source`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListKeywordsForDataSourceResponse`
+- **Result**: `Task<ApiResult<ListKeywordsForDataSourceResponse, ListKeywordsForDataSourceError>> ListKeywordsForDataSourceAsResult(ListKeywordsForDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListKeywordsForDataSourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -244,6 +256,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
 - **Signature**: `ListNotifications(ListNotificationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListNotificationsResponse`
+- **Result**: `Task<ApiResult<ListNotificationsResponse, ListNotificationsError>> ListNotificationsAsResult(ListNotificationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListNotificationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -262,6 +275,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
 - **Signature**: `StartAssessmentFrameworkShare(StartAssessmentFrameworkShareRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `FrameworkId`
 - **Returns**: `StartAssessmentFrameworkShareResponse`
+- **Result**: `Task<ApiResult<StartAssessmentFrameworkShareResponse, StartAssessmentFrameworkShareError>> StartAssessmentFrameworkShareAsResult(StartAssessmentFrameworkShareRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartAssessmentFrameworkShareError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -282,6 +296,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
 - **Signature**: `UpdateAssessmentControlSetStatus(UpdateAssessmentControlSetStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssessmentId`, `ControlSetId`
 - **Returns**: `UpdateAssessmentControlSetStatusResponse`
+- **Result**: `Task<ApiResult<UpdateAssessmentControlSetStatusResponse, UpdateAssessmentControlSetStatusError>> UpdateAssessmentControlSetStatusAsResult(UpdateAssessmentControlSetStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateAssessmentControlSetStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -301,6 +316,7 @@ Accessor: `client.Operations` · Source: `src/AmazonAuditManager/Api/Operations.
 - **Auth**: `options.Sigv4`
 - **Signature**: `ValidateAssessmentReportIntegrity(ValidateAssessmentReportIntegrityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `ValidateAssessmentReportIntegrityResponse`
+- **Result**: `Task<ApiResult<ValidateAssessmentReportIntegrityResponse, ValidateAssessmentReportIntegrityError>> ValidateAssessmentReportIntegrityAsResult(ValidateAssessmentReportIntegrityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ValidateAssessmentReportIntegrityError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

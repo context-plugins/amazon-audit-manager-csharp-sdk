@@ -11,6 +11,7 @@ Accessor: `client.InsightsApi` · Source: `src/AmazonAuditManager/Api/InsightsAp
 - **Auth**: `options.Sigv4`
 - **Signature**: `GetInsights(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `GetInsightsResponse`
+- **Result**: `Task<ApiResult<GetInsightsResponse, GetInsightsError>> GetInsightsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetInsightsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.InsightsApi` · Source: `src/AmazonAuditManager/Api/InsightsAp
 - **Signature**: `GetInsightsByAssessment(GetInsightsByAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssessmentId`
 - **Returns**: `GetInsightsByAssessmentResponse`
+- **Result**: `Task<ApiResult<GetInsightsByAssessmentResponse, GetInsightsByAssessmentError>> GetInsightsByAssessmentAsResult(GetInsightsByAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetInsightsByAssessmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -47,6 +49,7 @@ Accessor: `client.InsightsApi` · Source: `src/AmazonAuditManager/Api/InsightsAp
   - required: `ControlDomainId`, `AssessmentId`
 - **Query params (wire ← C#)**: `controlDomainId` ← `ControlDomainId`, `assessmentId` ← `AssessmentId`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListAssessmentControlInsightsByControlDomainResponse`
+- **Result**: `Task<ApiResult<ListAssessmentControlInsightsByControlDomainResponse, ListAssessmentControlInsightsByControlDomainError>> ListAssessmentControlInsightsByControlDomainAsResult(ListAssessmentControlInsightsByControlDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListAssessmentControlInsightsByControlDomainError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -66,6 +69,7 @@ Accessor: `client.InsightsApi` · Source: `src/AmazonAuditManager/Api/InsightsAp
 - **Signature**: `ListControlDomainInsights(ListControlDomainInsightsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListControlDomainInsightsResponse`
+- **Result**: `Task<ApiResult<ListControlDomainInsightsResponse, ListControlDomainInsightsError>> ListControlDomainInsightsAsResult(ListControlDomainInsightsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListControlDomainInsightsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -86,6 +90,7 @@ Accessor: `client.InsightsApi` · Source: `src/AmazonAuditManager/Api/InsightsAp
   - required: `AssessmentId`
 - **Query params (wire ← C#)**: `assessmentId` ← `AssessmentId`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListControlDomainInsightsByAssessmentResponse`
+- **Result**: `Task<ApiResult<ListControlDomainInsightsByAssessmentResponse, ListControlDomainInsightsByAssessmentError>> ListControlDomainInsightsByAssessmentAsResult(ListControlDomainInsightsByAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListControlDomainInsightsByAssessmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -106,6 +111,7 @@ Accessor: `client.InsightsApi` · Source: `src/AmazonAuditManager/Api/InsightsAp
   - required: `ControlDomainId`
 - **Query params (wire ← C#)**: `controlDomainId` ← `ControlDomainId`, `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `ListControlInsightsByControlDomainResponse`
+- **Result**: `Task<ApiResult<ListControlInsightsByControlDomainResponse, ListControlInsightsByControlDomainError>> ListControlInsightsByControlDomainAsResult(ListControlInsightsByControlDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListControlInsightsByControlDomainError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

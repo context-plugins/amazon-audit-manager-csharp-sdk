@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -49,6 +49,30 @@ catch (ApiException<DeregisterAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Account.DeregisterAccountAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type DeregisterAccountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -57,6 +81,8 @@ catch (ApiException<DeregisterAccountError> ex)
 **OnSuccess**: <code>[DeregisterAccountResponse](src/AmazonAuditManager/Models/DeregisterAccountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[DeregisterAccountError](src/AmazonAuditManager/Errors/DeregisterAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;DeregisterAccountResponse, DeregisterAccountError&gt;&gt; DeregisterAccountAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -106,6 +132,31 @@ catch (ApiException<DeregisterOrganizationAdminAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Account.DeregisterOrganizationAdminAccountAsResult(
+    new DeregisterOrganizationAdminAccountRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -124,6 +175,8 @@ catch (ApiException<DeregisterOrganizationAdminAccountError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[DeregisterOrganizationAdminAccountError](src/AmazonAuditManager/Errors/DeregisterOrganizationAdminAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeregisterOrganizationAdminAccountError&gt;&gt; DeregisterOrganizationAdminAccountAsResult(DeregisterOrganizationAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -172,6 +225,30 @@ catch (ApiException<GetAccountStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Account.GetAccountStatusAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAccountStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetInternalServerException(out var payload))
+    {
+        // TODO: Handle 'payload' of type InternalServerException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -180,6 +257,8 @@ catch (ApiException<GetAccountStatusError> ex)
 **OnSuccess**: <code>[GetAccountStatusResponse](src/AmazonAuditManager/Models/GetAccountStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetAccountStatusError](src/AmazonAuditManager/Errors/GetAccountStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAccountStatusResponse, GetAccountStatusError&gt;&gt; GetAccountStatusAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -228,6 +307,30 @@ catch (ApiException<GetOrganizationAdminAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Account.GetOrganizationAdminAccountAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetOrganizationAdminAccountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -236,6 +339,8 @@ catch (ApiException<GetOrganizationAdminAccountError> ex)
 **OnSuccess**: <code>[GetOrganizationAdminAccountResponse](src/AmazonAuditManager/Models/GetOrganizationAdminAccountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetOrganizationAdminAccountError](src/AmazonAuditManager/Errors/GetOrganizationAdminAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetOrganizationAdminAccountResponse, GetOrganizationAdminAccountError&gt;&gt; GetOrganizationAdminAccountAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -284,6 +389,30 @@ catch (ApiException<RegisterAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Account.RegisterAccountAsResult(new RegisterAccountRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RegisterAccountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -302,6 +431,8 @@ catch (ApiException<RegisterAccountError> ex)
 **OnSuccess**: <code>[RegisterAccountResponse](src/AmazonAuditManager/Models/RegisterAccountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[RegisterAccountError](src/AmazonAuditManager/Errors/RegisterAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RegisterAccountResponse, RegisterAccountError&gt;&gt; RegisterAccountAsResult(RegisterAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -350,6 +481,31 @@ catch (ApiException<RegisterOrganizationAdminAccountError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Account.RegisterOrganizationAdminAccountAsResult(
+    new RegisterOrganizationAdminAccountRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type RegisterOrganizationAdminAccountResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -368,6 +524,8 @@ catch (ApiException<RegisterOrganizationAdminAccountError> ex)
 **OnSuccess**: <code>[RegisterOrganizationAdminAccountResponse](src/AmazonAuditManager/Models/RegisterOrganizationAdminAccountResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[RegisterOrganizationAdminAccountError](src/AmazonAuditManager/Errors/RegisterOrganizationAdminAccountError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;RegisterOrganizationAdminAccountResponse, RegisterOrganizationAdminAccountError&gt;&gt; RegisterOrganizationAdminAccountAsResult(RegisterOrganizationAdminAccountRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -425,6 +583,31 @@ catch (ApiException<DeleteAssessmentFrameworkShareError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assessmentframeworksharerequests.DeleteAssessmentFrameworkShareAsResult(
+    new DeleteAssessmentFrameworkShareRequest { RequestId = "some example string", RequestType = RequestType.Sent });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -443,6 +626,8 @@ catch (ApiException<DeleteAssessmentFrameworkShareError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[DeleteAssessmentFrameworkShareError](src/AmazonAuditManager/Errors/DeleteAssessmentFrameworkShareError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteAssessmentFrameworkShareError&gt;&gt; DeleteAssessmentFrameworkShareAsResult(DeleteAssessmentFrameworkShareRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -492,6 +677,31 @@ catch (ApiException<ListAssessmentFrameworkShareRequestsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assessmentframeworksharerequests.ListAssessmentFrameworkShareRequestsAsResult(
+    new ListAssessmentFrameworkShareRequestsRequest { RequestType = RequestType.Sent });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssessmentFrameworkShareRequestsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -510,6 +720,8 @@ catch (ApiException<ListAssessmentFrameworkShareRequestsError> ex)
 **OnSuccess**: <code>[ListAssessmentFrameworkShareRequestsResponse](src/AmazonAuditManager/Models/ListAssessmentFrameworkShareRequestsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[ListAssessmentFrameworkShareRequestsError](src/AmazonAuditManager/Errors/ListAssessmentFrameworkShareRequestsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssessmentFrameworkShareRequestsResponse, ListAssessmentFrameworkShareRequestsError&gt;&gt; ListAssessmentFrameworkShareRequestsAsResult(ListAssessmentFrameworkShareRequestsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -559,6 +771,31 @@ catch (ApiException<UpdateAssessmentFrameworkShareError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assessmentframeworksharerequests.UpdateAssessmentFrameworkShareAsResult(
+    new UpdateAssessmentFrameworkShareRequest { RequestId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAssessmentFrameworkShareResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -577,6 +814,8 @@ catch (ApiException<UpdateAssessmentFrameworkShareError> ex)
 **OnSuccess**: <code>[UpdateAssessmentFrameworkShareResponse](src/AmazonAuditManager/Models/UpdateAssessmentFrameworkShareResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[UpdateAssessmentFrameworkShareError](src/AmazonAuditManager/Errors/UpdateAssessmentFrameworkShareError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAssessmentFrameworkShareResponse, UpdateAssessmentFrameworkShareError&gt;&gt; UpdateAssessmentFrameworkShareAsResult(UpdateAssessmentFrameworkShareRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -629,6 +868,30 @@ catch (ApiException<CreateAssessmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assessments.CreateAssessmentAsResult(new CreateAssessmentRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAssessmentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -647,6 +910,8 @@ catch (ApiException<CreateAssessmentError> ex)
 **OnSuccess**: <code>[CreateAssessmentResponse](src/AmazonAuditManager/Models/CreateAssessmentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[CreateAssessmentError](src/AmazonAuditManager/Errors/CreateAssessmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAssessmentResponse, CreateAssessmentError&gt;&gt; CreateAssessmentAsResult(CreateAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -698,6 +963,33 @@ catch (ApiException<DeleteAssessmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assessments.DeleteAssessmentAsResult(new DeleteAssessmentRequest
+{
+    AssessmentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -716,6 +1008,8 @@ catch (ApiException<DeleteAssessmentError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[DeleteAssessmentError](src/AmazonAuditManager/Errors/DeleteAssessmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteAssessmentError&gt;&gt; DeleteAssessmentAsResult(DeleteAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -767,6 +1061,33 @@ catch (ApiException<GetAssessmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assessments.GetAssessmentAsResult(new GetAssessmentRequest
+{
+    AssessmentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAssessmentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -785,6 +1106,8 @@ catch (ApiException<GetAssessmentError> ex)
 **OnSuccess**: <code>[GetAssessmentResponse](src/AmazonAuditManager/Models/GetAssessmentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetAssessmentError](src/AmazonAuditManager/Errors/GetAssessmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAssessmentResponse, GetAssessmentError&gt;&gt; GetAssessmentAsResult(GetAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -833,6 +1156,30 @@ catch (ApiException<ListAssessmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assessments.ListAssessmentsAsResult(new ListAssessmentsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssessmentsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -851,6 +1198,8 @@ catch (ApiException<ListAssessmentsError> ex)
 **OnSuccess**: <code>[ListAssessmentsResponse](src/AmazonAuditManager/Models/ListAssessmentsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[ListAssessmentsError](src/AmazonAuditManager/Errors/ListAssessmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssessmentsResponse, ListAssessmentsError&gt;&gt; ListAssessmentsAsResult(ListAssessmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -902,6 +1251,33 @@ catch (ApiException<UpdateAssessmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assessments.UpdateAssessmentAsResult(new UpdateAssessmentRequest
+{
+    AssessmentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAssessmentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -920,6 +1296,8 @@ catch (ApiException<UpdateAssessmentError> ex)
 **OnSuccess**: <code>[UpdateAssessmentResponse](src/AmazonAuditManager/Models/UpdateAssessmentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[UpdateAssessmentError](src/AmazonAuditManager/Errors/UpdateAssessmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAssessmentResponse, UpdateAssessmentError&gt;&gt; UpdateAssessmentAsResult(UpdateAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -971,6 +1349,33 @@ catch (ApiException<UpdateAssessmentStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Assessments.UpdateAssessmentStatusAsResult(new UpdateAssessmentStatusRequest
+{
+    AssessmentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAssessmentStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -989,6 +1394,8 @@ catch (ApiException<UpdateAssessmentStatusError> ex)
 **OnSuccess**: <code>[UpdateAssessmentStatusResponse](src/AmazonAuditManager/Models/UpdateAssessmentStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[UpdateAssessmentStatusError](src/AmazonAuditManager/Errors/UpdateAssessmentStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAssessmentStatusResponse, UpdateAssessmentStatusError&gt;&gt; UpdateAssessmentStatusAsResult(UpdateAssessmentStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1041,6 +1448,30 @@ catch (ApiException<CreateControlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Controls.CreateControlAsResult(new CreateControlRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateControlResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1059,6 +1490,8 @@ catch (ApiException<CreateControlError> ex)
 **OnSuccess**: <code>[CreateControlResponse](src/AmazonAuditManager/Models/CreateControlResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[CreateControlError](src/AmazonAuditManager/Errors/CreateControlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateControlResponse, CreateControlError&gt;&gt; CreateControlAsResult(CreateControlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1107,6 +1540,33 @@ catch (ApiException<DeleteControlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Controls.DeleteControlAsResult(new DeleteControlRequest
+{
+    ControlId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1125,6 +1585,8 @@ catch (ApiException<DeleteControlError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[DeleteControlError](src/AmazonAuditManager/Errors/DeleteControlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteControlError&gt;&gt; DeleteControlAsResult(DeleteControlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1173,6 +1635,30 @@ catch (ApiException<GetControlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Controls.GetControlAsResult(new GetControlRequest { ControlId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetControlResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1191,6 +1677,8 @@ catch (ApiException<GetControlError> ex)
 **OnSuccess**: <code>[GetControlResponse](src/AmazonAuditManager/Models/GetControlResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetControlError](src/AmazonAuditManager/Errors/GetControlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetControlResponse, GetControlError&gt;&gt; GetControlAsResult(GetControlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1239,6 +1727,30 @@ catch (ApiException<ListControlsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Controls.ListControlsAsResult(new ListControlsRequest { ControlType = ControlType.Standard });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListControlsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1257,6 +1769,8 @@ catch (ApiException<ListControlsError> ex)
 **OnSuccess**: <code>[ListControlsResponse](src/AmazonAuditManager/Models/ListControlsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[ListControlsError](src/AmazonAuditManager/Errors/ListControlsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListControlsResponse, ListControlsError&gt;&gt; ListControlsAsResult(ListControlsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1310,6 +1824,35 @@ catch (ApiException<UpdateAssessmentControlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Controls.UpdateAssessmentControlAsResult(new UpdateAssessmentControlRequest
+{
+    AssessmentId = "some example string",
+    ControlSetId = "some example string",
+    ControlId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAssessmentControlResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1328,6 +1871,8 @@ catch (ApiException<UpdateAssessmentControlError> ex)
 **OnSuccess**: <code>[UpdateAssessmentControlResponse](src/AmazonAuditManager/Models/UpdateAssessmentControlResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[UpdateAssessmentControlError](src/AmazonAuditManager/Errors/UpdateAssessmentControlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAssessmentControlResponse, UpdateAssessmentControlError&gt;&gt; UpdateAssessmentControlAsResult(UpdateAssessmentControlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1376,6 +1921,33 @@ catch (ApiException<UpdateControlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Controls.UpdateControlAsResult(new UpdateControlRequest
+{
+    ControlId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateControlResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1394,6 +1966,8 @@ catch (ApiException<UpdateControlError> ex)
 **OnSuccess**: <code>[UpdateControlResponse](src/AmazonAuditManager/Models/UpdateControlResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[UpdateControlError](src/AmazonAuditManager/Errors/UpdateControlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateControlResponse, UpdateControlError&gt;&gt; UpdateControlAsResult(UpdateControlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1447,6 +2021,31 @@ catch (ApiException<BatchCreateDelegationByAssessmentApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Delegations.BatchCreateDelegationByAssessmentAsResult(
+    new BatchCreateDelegationByAssessmentRequest { AssessmentId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchCreateDelegationByAssessmentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1465,6 +2064,8 @@ catch (ApiException<BatchCreateDelegationByAssessmentApiError> ex)
 **OnSuccess**: <code>[BatchCreateDelegationByAssessmentResponse](src/AmazonAuditManager/Models/BatchCreateDelegationByAssessmentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[BatchCreateDelegationByAssessmentApiError](src/AmazonAuditManager/Errors/BatchCreateDelegationByAssessmentApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchCreateDelegationByAssessmentResponse, BatchCreateDelegationByAssessmentApiError&gt;&gt; BatchCreateDelegationByAssessmentAsResult(BatchCreateDelegationByAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1514,6 +2115,31 @@ catch (ApiException<BatchDeleteDelegationByAssessmentApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Delegations.BatchDeleteDelegationByAssessmentAsResult(
+    new BatchDeleteDelegationByAssessmentRequest { AssessmentId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDeleteDelegationByAssessmentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1532,6 +2158,8 @@ catch (ApiException<BatchDeleteDelegationByAssessmentApiError> ex)
 **OnSuccess**: <code>[BatchDeleteDelegationByAssessmentResponse](src/AmazonAuditManager/Models/BatchDeleteDelegationByAssessmentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[BatchDeleteDelegationByAssessmentApiError](src/AmazonAuditManager/Errors/BatchDeleteDelegationByAssessmentApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDeleteDelegationByAssessmentResponse, BatchDeleteDelegationByAssessmentApiError&gt;&gt; BatchDeleteDelegationByAssessmentAsResult(BatchDeleteDelegationByAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1580,6 +2208,30 @@ catch (ApiException<GetDelegationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Delegations.GetDelegationsAsResult(new GetDelegationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetDelegationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1598,6 +2250,8 @@ catch (ApiException<GetDelegationsError> ex)
 **OnSuccess**: <code>[GetDelegationsResponse](src/AmazonAuditManager/Models/GetDelegationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetDelegationsError](src/AmazonAuditManager/Errors/GetDelegationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetDelegationsResponse, GetDelegationsError&gt;&gt; GetDelegationsAsResult(GetDelegationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1656,6 +2310,36 @@ catch (ApiException<BatchImportEvidenceToAssessmentControlApiError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EvidenceApi.BatchImportEvidenceToAssessmentControlAsResult(
+    new BatchImportEvidenceToAssessmentControlRequest
+    {
+        AssessmentId = "some example string",
+        ControlSetId = "some example string",
+        ControlId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchImportEvidenceToAssessmentControlResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1674,6 +2358,8 @@ catch (ApiException<BatchImportEvidenceToAssessmentControlApiError> ex)
 **OnSuccess**: <code>[BatchImportEvidenceToAssessmentControlResponse](src/AmazonAuditManager/Models/BatchImportEvidenceToAssessmentControlResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[BatchImportEvidenceToAssessmentControlApiError](src/AmazonAuditManager/Errors/BatchImportEvidenceToAssessmentControlApiError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchImportEvidenceToAssessmentControlResponse, BatchImportEvidenceToAssessmentControlApiError&gt;&gt; BatchImportEvidenceToAssessmentControlAsResult(BatchImportEvidenceToAssessmentControlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1728,6 +2414,36 @@ catch (ApiException<GetEvidenceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EvidenceApi.GetEvidenceAsResult(new GetEvidenceRequest
+{
+    AssessmentId = "some example string",
+    ControlSetId = "some example string",
+    EvidenceFolderId = "some example string",
+    EvidenceId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEvidenceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1746,6 +2462,8 @@ catch (ApiException<GetEvidenceError> ex)
 **OnSuccess**: <code>[GetEvidenceResponse](src/AmazonAuditManager/Models/GetEvidenceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetEvidenceError](src/AmazonAuditManager/Errors/GetEvidenceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEvidenceResponse, GetEvidenceError&gt;&gt; GetEvidenceAsResult(GetEvidenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1799,6 +2517,35 @@ catch (ApiException<GetEvidenceByEvidenceFolderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EvidenceApi.GetEvidenceByEvidenceFolderAsResult(new GetEvidenceByEvidenceFolderRequest
+{
+    AssessmentId = "some example string",
+    ControlSetId = "some example string",
+    EvidenceFolderId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEvidenceByEvidenceFolderResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1817,6 +2564,8 @@ catch (ApiException<GetEvidenceByEvidenceFolderError> ex)
 **OnSuccess**: <code>[GetEvidenceByEvidenceFolderResponse](src/AmazonAuditManager/Models/GetEvidenceByEvidenceFolderResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetEvidenceByEvidenceFolderError](src/AmazonAuditManager/Errors/GetEvidenceByEvidenceFolderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEvidenceByEvidenceFolderResponse, GetEvidenceByEvidenceFolderError&gt;&gt; GetEvidenceByEvidenceFolderAsResult(GetEvidenceByEvidenceFolderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1871,6 +2620,36 @@ catch (ApiException<GetEvidenceFoldersByAssessmentControlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.EvidenceApi.GetEvidenceFoldersByAssessmentControlAsResult(
+    new GetEvidenceFoldersByAssessmentControlRequest
+    {
+        AssessmentId = "some example string",
+        ControlSetId = "some example string",
+        ControlId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEvidenceFoldersByAssessmentControlResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1889,6 +2668,8 @@ catch (ApiException<GetEvidenceFoldersByAssessmentControlError> ex)
 **OnSuccess**: <code>[GetEvidenceFoldersByAssessmentControlResponse](src/AmazonAuditManager/Models/GetEvidenceFoldersByAssessmentControlResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetEvidenceFoldersByAssessmentControlError](src/AmazonAuditManager/Errors/GetEvidenceFoldersByAssessmentControlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEvidenceFoldersByAssessmentControlResponse, GetEvidenceFoldersByAssessmentControlError&gt;&gt; GetEvidenceFoldersByAssessmentControlAsResult(GetEvidenceFoldersByAssessmentControlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1941,6 +2722,30 @@ catch (ApiException<CreateAssessmentFrameworkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Frameworks.CreateAssessmentFrameworkAsResult(new CreateAssessmentFrameworkRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAssessmentFrameworkResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1959,6 +2764,8 @@ catch (ApiException<CreateAssessmentFrameworkError> ex)
 **OnSuccess**: <code>[CreateAssessmentFrameworkResponse](src/AmazonAuditManager/Models/CreateAssessmentFrameworkResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[CreateAssessmentFrameworkError](src/AmazonAuditManager/Errors/CreateAssessmentFrameworkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAssessmentFrameworkResponse, CreateAssessmentFrameworkError&gt;&gt; CreateAssessmentFrameworkAsResult(CreateAssessmentFrameworkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2010,6 +2817,33 @@ catch (ApiException<DeleteAssessmentFrameworkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Frameworks.DeleteAssessmentFrameworkAsResult(new DeleteAssessmentFrameworkRequest
+{
+    FrameworkId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2028,6 +2862,8 @@ catch (ApiException<DeleteAssessmentFrameworkError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[DeleteAssessmentFrameworkError](src/AmazonAuditManager/Errors/DeleteAssessmentFrameworkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteAssessmentFrameworkError&gt;&gt; DeleteAssessmentFrameworkAsResult(DeleteAssessmentFrameworkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2079,6 +2915,33 @@ catch (ApiException<GetAssessmentFrameworkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Frameworks.GetAssessmentFrameworkAsResult(new GetAssessmentFrameworkRequest
+{
+    FrameworkId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAssessmentFrameworkResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2097,6 +2960,8 @@ catch (ApiException<GetAssessmentFrameworkError> ex)
 **OnSuccess**: <code>[GetAssessmentFrameworkResponse](src/AmazonAuditManager/Models/GetAssessmentFrameworkResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetAssessmentFrameworkError](src/AmazonAuditManager/Errors/GetAssessmentFrameworkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAssessmentFrameworkResponse, GetAssessmentFrameworkError&gt;&gt; GetAssessmentFrameworkAsResult(GetAssessmentFrameworkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2148,6 +3013,33 @@ catch (ApiException<ListAssessmentFrameworksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Frameworks.ListAssessmentFrameworksAsResult(new ListAssessmentFrameworksRequest
+{
+    FrameworkType = FrameworkType.Standard,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssessmentFrameworksResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2166,6 +3058,8 @@ catch (ApiException<ListAssessmentFrameworksError> ex)
 **OnSuccess**: <code>[ListAssessmentFrameworksResponse](src/AmazonAuditManager/Models/ListAssessmentFrameworksResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[ListAssessmentFrameworksError](src/AmazonAuditManager/Errors/ListAssessmentFrameworksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssessmentFrameworksResponse, ListAssessmentFrameworksError&gt;&gt; ListAssessmentFrameworksAsResult(ListAssessmentFrameworksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2217,6 +3111,33 @@ catch (ApiException<UpdateAssessmentFrameworkError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Frameworks.UpdateAssessmentFrameworkAsResult(new UpdateAssessmentFrameworkRequest
+{
+    FrameworkId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAssessmentFrameworkResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2235,6 +3156,8 @@ catch (ApiException<UpdateAssessmentFrameworkError> ex)
 **OnSuccess**: <code>[UpdateAssessmentFrameworkResponse](src/AmazonAuditManager/Models/UpdateAssessmentFrameworkResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[UpdateAssessmentFrameworkError](src/AmazonAuditManager/Errors/UpdateAssessmentFrameworkError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAssessmentFrameworkResponse, UpdateAssessmentFrameworkError&gt;&gt; UpdateAssessmentFrameworkAsResult(UpdateAssessmentFrameworkRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2287,6 +3210,30 @@ catch (ApiException<GetInsightsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InsightsApi.GetInsightsAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetInsightsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -2295,6 +3242,8 @@ catch (ApiException<GetInsightsError> ex)
 **OnSuccess**: <code>[GetInsightsResponse](src/AmazonAuditManager/Models/GetInsightsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetInsightsError](src/AmazonAuditManager/Errors/GetInsightsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetInsightsResponse, GetInsightsError&gt;&gt; GetInsightsAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2346,6 +3295,33 @@ catch (ApiException<GetInsightsByAssessmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InsightsApi.GetInsightsByAssessmentAsResult(new GetInsightsByAssessmentRequest
+{
+    AssessmentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetInsightsByAssessmentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2364,6 +3340,8 @@ catch (ApiException<GetInsightsByAssessmentError> ex)
 **OnSuccess**: <code>[GetInsightsByAssessmentResponse](src/AmazonAuditManager/Models/GetInsightsByAssessmentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetInsightsByAssessmentError](src/AmazonAuditManager/Errors/GetInsightsByAssessmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetInsightsByAssessmentResponse, GetInsightsByAssessmentError&gt;&gt; GetInsightsByAssessmentAsResult(GetInsightsByAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2417,6 +3395,35 @@ catch (ApiException<ListAssessmentControlInsightsByControlDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InsightsApi.ListAssessmentControlInsightsByControlDomainAsResult(
+    new ListAssessmentControlInsightsByControlDomainRequest
+    {
+        ControlDomainId = "some example string",
+        AssessmentId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssessmentControlInsightsByControlDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2435,6 +3442,8 @@ catch (ApiException<ListAssessmentControlInsightsByControlDomainError> ex)
 **OnSuccess**: <code>[ListAssessmentControlInsightsByControlDomainResponse](src/AmazonAuditManager/Models/ListAssessmentControlInsightsByControlDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[ListAssessmentControlInsightsByControlDomainError](src/AmazonAuditManager/Errors/ListAssessmentControlInsightsByControlDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssessmentControlInsightsByControlDomainResponse, ListAssessmentControlInsightsByControlDomainError&gt;&gt; ListAssessmentControlInsightsByControlDomainAsResult(ListAssessmentControlInsightsByControlDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2483,6 +3492,30 @@ catch (ApiException<ListControlDomainInsightsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InsightsApi.ListControlDomainInsightsAsResult(new ListControlDomainInsightsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListControlDomainInsightsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2501,6 +3534,8 @@ catch (ApiException<ListControlDomainInsightsError> ex)
 **OnSuccess**: <code>[ListControlDomainInsightsResponse](src/AmazonAuditManager/Models/ListControlDomainInsightsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[ListControlDomainInsightsError](src/AmazonAuditManager/Errors/ListControlDomainInsightsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListControlDomainInsightsResponse, ListControlDomainInsightsError&gt;&gt; ListControlDomainInsightsAsResult(ListControlDomainInsightsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2550,6 +3585,31 @@ catch (ApiException<ListControlDomainInsightsByAssessmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InsightsApi.ListControlDomainInsightsByAssessmentAsResult(
+    new ListControlDomainInsightsByAssessmentRequest { AssessmentId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListControlDomainInsightsByAssessmentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2568,6 +3628,8 @@ catch (ApiException<ListControlDomainInsightsByAssessmentError> ex)
 **OnSuccess**: <code>[ListControlDomainInsightsByAssessmentResponse](src/AmazonAuditManager/Models/ListControlDomainInsightsByAssessmentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[ListControlDomainInsightsByAssessmentError](src/AmazonAuditManager/Errors/ListControlDomainInsightsByAssessmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListControlDomainInsightsByAssessmentResponse, ListControlDomainInsightsByAssessmentError&gt;&gt; ListControlDomainInsightsByAssessmentAsResult(ListControlDomainInsightsByAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2617,6 +3679,31 @@ catch (ApiException<ListControlInsightsByControlDomainError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InsightsApi.ListControlInsightsByControlDomainAsResult(
+    new ListControlInsightsByControlDomainRequest { ControlDomainId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListControlInsightsByControlDomainResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2635,6 +3722,8 @@ catch (ApiException<ListControlInsightsByControlDomainError> ex)
 **OnSuccess**: <code>[ListControlInsightsByControlDomainResponse](src/AmazonAuditManager/Models/ListControlInsightsByControlDomainResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[ListControlInsightsByControlDomainError](src/AmazonAuditManager/Errors/ListControlInsightsByControlDomainError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListControlInsightsByControlDomainResponse, ListControlInsightsByControlDomainError&gt;&gt; ListControlInsightsByControlDomainAsResult(ListControlInsightsByControlDomainRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2688,6 +3777,31 @@ catch (ApiException<AssociateAssessmentReportEvidenceFolderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.AssociateAssessmentReportEvidenceFolderAsResult(
+    new AssociateAssessmentReportEvidenceFolderRequest { AssessmentId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2706,6 +3820,8 @@ catch (ApiException<AssociateAssessmentReportEvidenceFolderError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[AssociateAssessmentReportEvidenceFolderError](src/AmazonAuditManager/Errors/AssociateAssessmentReportEvidenceFolderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, AssociateAssessmentReportEvidenceFolderError&gt;&gt; AssociateAssessmentReportEvidenceFolderAsResult(AssociateAssessmentReportEvidenceFolderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2755,6 +3871,31 @@ catch (ApiException<BatchAssociateAssessmentReportEvidenceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchAssociateAssessmentReportEvidenceAsResult(
+    new BatchAssociateAssessmentReportEvidenceRequest { AssessmentId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchAssociateAssessmentReportEvidenceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2773,6 +3914,8 @@ catch (ApiException<BatchAssociateAssessmentReportEvidenceError> ex)
 **OnSuccess**: <code>[BatchAssociateAssessmentReportEvidenceResponse](src/AmazonAuditManager/Models/BatchAssociateAssessmentReportEvidenceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[BatchAssociateAssessmentReportEvidenceError](src/AmazonAuditManager/Errors/BatchAssociateAssessmentReportEvidenceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchAssociateAssessmentReportEvidenceResponse, BatchAssociateAssessmentReportEvidenceError&gt;&gt; BatchAssociateAssessmentReportEvidenceAsResult(BatchAssociateAssessmentReportEvidenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2822,6 +3965,31 @@ catch (ApiException<BatchDisassociateAssessmentReportEvidenceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.BatchDisassociateAssessmentReportEvidenceAsResult(
+    new BatchDisassociateAssessmentReportEvidenceRequest { AssessmentId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type BatchDisassociateAssessmentReportEvidenceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2840,6 +4008,8 @@ catch (ApiException<BatchDisassociateAssessmentReportEvidenceError> ex)
 **OnSuccess**: <code>[BatchDisassociateAssessmentReportEvidenceResponse](src/AmazonAuditManager/Models/BatchDisassociateAssessmentReportEvidenceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[BatchDisassociateAssessmentReportEvidenceError](src/AmazonAuditManager/Errors/BatchDisassociateAssessmentReportEvidenceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;BatchDisassociateAssessmentReportEvidenceResponse, BatchDisassociateAssessmentReportEvidenceError&gt;&gt; BatchDisassociateAssessmentReportEvidenceAsResult(BatchDisassociateAssessmentReportEvidenceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2889,6 +4059,31 @@ catch (ApiException<DisassociateAssessmentReportEvidenceFolderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DisassociateAssessmentReportEvidenceFolderAsResult(
+    new DisassociateAssessmentReportEvidenceFolderRequest { AssessmentId = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2907,6 +4102,8 @@ catch (ApiException<DisassociateAssessmentReportEvidenceFolderError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[DisassociateAssessmentReportEvidenceFolderError](src/AmazonAuditManager/Errors/DisassociateAssessmentReportEvidenceFolderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DisassociateAssessmentReportEvidenceFolderError&gt;&gt; DisassociateAssessmentReportEvidenceFolderAsResult(DisassociateAssessmentReportEvidenceFolderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2959,6 +4156,34 @@ catch (ApiException<GetAssessmentReportUrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetAssessmentReportUrlAsResult(new GetAssessmentReportUrlRequest
+{
+    AssessmentReportId = "some example string",
+    AssessmentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetAssessmentReportUrlResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2977,6 +4202,8 @@ catch (ApiException<GetAssessmentReportUrlError> ex)
 **OnSuccess**: <code>[GetAssessmentReportUrlResponse](src/AmazonAuditManager/Models/GetAssessmentReportUrlResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetAssessmentReportUrlError](src/AmazonAuditManager/Errors/GetAssessmentReportUrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetAssessmentReportUrlResponse, GetAssessmentReportUrlError&gt;&gt; GetAssessmentReportUrlAsResult(GetAssessmentReportUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3028,6 +4255,33 @@ catch (ApiException<GetChangeLogsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetChangeLogsAsResult(new GetChangeLogsRequest
+{
+    AssessmentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetChangeLogsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3046,6 +4300,8 @@ catch (ApiException<GetChangeLogsError> ex)
 **OnSuccess**: <code>[GetChangeLogsResponse](src/AmazonAuditManager/Models/GetChangeLogsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetChangeLogsError](src/AmazonAuditManager/Errors/GetChangeLogsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetChangeLogsResponse, GetChangeLogsError&gt;&gt; GetChangeLogsAsResult(GetChangeLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3097,6 +4353,33 @@ catch (ApiException<GetEvidenceFileUploadUrlError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetEvidenceFileUploadUrlAsResult(new GetEvidenceFileUploadUrlRequest
+{
+    FileName = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEvidenceFileUploadUrlResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3115,6 +4398,8 @@ catch (ApiException<GetEvidenceFileUploadUrlError> ex)
 **OnSuccess**: <code>[GetEvidenceFileUploadUrlResponse](src/AmazonAuditManager/Models/GetEvidenceFileUploadUrlResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetEvidenceFileUploadUrlError](src/AmazonAuditManager/Errors/GetEvidenceFileUploadUrlError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEvidenceFileUploadUrlResponse, GetEvidenceFileUploadUrlError&gt;&gt; GetEvidenceFileUploadUrlAsResult(GetEvidenceFileUploadUrlRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3168,6 +4453,35 @@ catch (ApiException<GetEvidenceFolderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetEvidenceFolderAsResult(new GetEvidenceFolderRequest
+{
+    AssessmentId = "some example string",
+    ControlSetId = "some example string",
+    EvidenceFolderId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEvidenceFolderResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3186,6 +4500,8 @@ catch (ApiException<GetEvidenceFolderError> ex)
 **OnSuccess**: <code>[GetEvidenceFolderResponse](src/AmazonAuditManager/Models/GetEvidenceFolderResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetEvidenceFolderError](src/AmazonAuditManager/Errors/GetEvidenceFolderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEvidenceFolderResponse, GetEvidenceFolderError&gt;&gt; GetEvidenceFolderAsResult(GetEvidenceFolderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3237,6 +4553,33 @@ catch (ApiException<GetEvidenceFoldersByAssessmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetEvidenceFoldersByAssessmentAsResult(new GetEvidenceFoldersByAssessmentRequest
+{
+    AssessmentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEvidenceFoldersByAssessmentResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3255,6 +4598,8 @@ catch (ApiException<GetEvidenceFoldersByAssessmentError> ex)
 **OnSuccess**: <code>[GetEvidenceFoldersByAssessmentResponse](src/AmazonAuditManager/Models/GetEvidenceFoldersByAssessmentResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetEvidenceFoldersByAssessmentError](src/AmazonAuditManager/Errors/GetEvidenceFoldersByAssessmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEvidenceFoldersByAssessmentResponse, GetEvidenceFoldersByAssessmentError&gt;&gt; GetEvidenceFoldersByAssessmentAsResult(GetEvidenceFoldersByAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3309,6 +4654,36 @@ catch (ApiException<GetEvidenceFoldersByAssessmentControl2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetEvidenceFoldersByAssessmentControl2AsResult(
+    new GetEvidenceFoldersByAssessmentControl2Request
+    {
+        AssessmentId = "some example string",
+        ControlSetId = "some example string",
+        ControlId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetEvidenceFoldersByAssessmentControlResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3327,6 +4702,8 @@ catch (ApiException<GetEvidenceFoldersByAssessmentControl2Error> ex)
 **OnSuccess**: <code>[GetEvidenceFoldersByAssessmentControlResponse](src/AmazonAuditManager/Models/GetEvidenceFoldersByAssessmentControlResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetEvidenceFoldersByAssessmentControl2Error](src/AmazonAuditManager/Errors/GetEvidenceFoldersByAssessmentControl2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetEvidenceFoldersByAssessmentControlResponse, GetEvidenceFoldersByAssessmentControl2Error&gt;&gt; GetEvidenceFoldersByAssessmentControl2AsResult(GetEvidenceFoldersByAssessmentControl2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3375,6 +4752,30 @@ catch (ApiException<GetServicesInScopeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetServicesInScopeAsResult();
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetServicesInScopeResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Response
 
 <dl>
@@ -3383,6 +4784,8 @@ catch (ApiException<GetServicesInScopeError> ex)
 **OnSuccess**: <code>[GetServicesInScopeResponse](src/AmazonAuditManager/Models/GetServicesInScopeResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetServicesInScopeError](src/AmazonAuditManager/Errors/GetServicesInScopeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetServicesInScopeResponse, GetServicesInScopeError&gt;&gt; GetServicesInScopeAsResult(RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3434,6 +4837,33 @@ catch (ApiException<ListKeywordsForDataSourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListKeywordsForDataSourceAsResult(new ListKeywordsForDataSourceRequest
+{
+    Source = Source.AwsCloudtrail,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListKeywordsForDataSourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3452,6 +4882,8 @@ catch (ApiException<ListKeywordsForDataSourceError> ex)
 **OnSuccess**: <code>[ListKeywordsForDataSourceResponse](src/AmazonAuditManager/Models/ListKeywordsForDataSourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[ListKeywordsForDataSourceError](src/AmazonAuditManager/Errors/ListKeywordsForDataSourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListKeywordsForDataSourceResponse, ListKeywordsForDataSourceError&gt;&gt; ListKeywordsForDataSourceAsResult(ListKeywordsForDataSourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3500,6 +4932,30 @@ catch (ApiException<ListNotificationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ListNotificationsAsResult(new ListNotificationsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListNotificationsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3518,6 +4974,8 @@ catch (ApiException<ListNotificationsError> ex)
 **OnSuccess**: <code>[ListNotificationsResponse](src/AmazonAuditManager/Models/ListNotificationsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[ListNotificationsError](src/AmazonAuditManager/Errors/ListNotificationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListNotificationsResponse, ListNotificationsError&gt;&gt; ListNotificationsAsResult(ListNotificationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3569,6 +5027,33 @@ catch (ApiException<StartAssessmentFrameworkShareError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartAssessmentFrameworkShareAsResult(new StartAssessmentFrameworkShareRequest
+{
+    FrameworkId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type StartAssessmentFrameworkShareResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3587,6 +5072,8 @@ catch (ApiException<StartAssessmentFrameworkShareError> ex)
 **OnSuccess**: <code>[StartAssessmentFrameworkShareResponse](src/AmazonAuditManager/Models/StartAssessmentFrameworkShareResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[StartAssessmentFrameworkShareError](src/AmazonAuditManager/Errors/StartAssessmentFrameworkShareError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;StartAssessmentFrameworkShareResponse, StartAssessmentFrameworkShareError&gt;&gt; StartAssessmentFrameworkShareAsResult(StartAssessmentFrameworkShareRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3639,6 +5126,35 @@ catch (ApiException<UpdateAssessmentControlSetStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.UpdateAssessmentControlSetStatusAsResult(
+    new UpdateAssessmentControlSetStatusRequest
+    {
+        AssessmentId = "some example string",
+        ControlSetId = "some example string",
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateAssessmentControlSetStatusResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3657,6 +5173,8 @@ catch (ApiException<UpdateAssessmentControlSetStatusError> ex)
 **OnSuccess**: <code>[UpdateAssessmentControlSetStatusResponse](src/AmazonAuditManager/Models/UpdateAssessmentControlSetStatusResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[UpdateAssessmentControlSetStatusError](src/AmazonAuditManager/Errors/UpdateAssessmentControlSetStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateAssessmentControlSetStatusResponse, UpdateAssessmentControlSetStatusError&gt;&gt; UpdateAssessmentControlSetStatusAsResult(UpdateAssessmentControlSetStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3706,6 +5224,31 @@ catch (ApiException<ValidateAssessmentReportIntegrityError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ValidateAssessmentReportIntegrityAsResult(
+    new ValidateAssessmentReportIntegrityRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ValidateAssessmentReportIntegrityResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3724,6 +5267,8 @@ catch (ApiException<ValidateAssessmentReportIntegrityError> ex)
 **OnSuccess**: <code>[ValidateAssessmentReportIntegrityResponse](src/AmazonAuditManager/Models/ValidateAssessmentReportIntegrityResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[ValidateAssessmentReportIntegrityError](src/AmazonAuditManager/Errors/ValidateAssessmentReportIntegrityError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ValidateAssessmentReportIntegrityResponse, ValidateAssessmentReportIntegrityError&gt;&gt; ValidateAssessmentReportIntegrityAsResult(ValidateAssessmentReportIntegrityRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3779,6 +5324,33 @@ catch (ApiException<CreateAssessmentReportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reports.CreateAssessmentReportAsResult(new CreateAssessmentReportRequest
+{
+    AssessmentId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type CreateAssessmentReportResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3797,6 +5369,8 @@ catch (ApiException<CreateAssessmentReportError> ex)
 **OnSuccess**: <code>[CreateAssessmentReportResponse](src/AmazonAuditManager/Models/CreateAssessmentReportResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[CreateAssessmentReportError](src/AmazonAuditManager/Errors/CreateAssessmentReportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;CreateAssessmentReportResponse, CreateAssessmentReportError&gt;&gt; CreateAssessmentReportAsResult(CreateAssessmentReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3849,6 +5423,34 @@ catch (ApiException<DeleteAssessmentReportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reports.DeleteAssessmentReportAsResult(new DeleteAssessmentReportRequest
+{
+    AssessmentId = "some example string",
+    AssessmentReportId = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3867,6 +5469,8 @@ catch (ApiException<DeleteAssessmentReportError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[DeleteAssessmentReportError](src/AmazonAuditManager/Errors/DeleteAssessmentReportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, DeleteAssessmentReportError&gt;&gt; DeleteAssessmentReportAsResult(DeleteAssessmentReportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3915,6 +5519,30 @@ catch (ApiException<ListAssessmentReportsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Reports.ListAssessmentReportsAsResult(new ListAssessmentReportsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListAssessmentReportsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3933,6 +5561,8 @@ catch (ApiException<ListAssessmentReportsError> ex)
 **OnSuccess**: <code>[ListAssessmentReportsResponse](src/AmazonAuditManager/Models/ListAssessmentReportsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[ListAssessmentReportsError](src/AmazonAuditManager/Errors/ListAssessmentReportsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListAssessmentReportsResponse, ListAssessmentReportsError&gt;&gt; ListAssessmentReportsAsResult(ListAssessmentReportsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3985,6 +5615,30 @@ catch (ApiException<GetSettingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SettingsApi.GetSettingsAsResult(new GetSettingsRequest { Attribute = AttributeEnum.All });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type GetSettingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetAccessDeniedException(out var payload))
+    {
+        // TODO: Handle 'payload' of type AccessDeniedException
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4003,6 +5657,8 @@ catch (ApiException<GetSettingsError> ex)
 **OnSuccess**: <code>[GetSettingsResponse](src/AmazonAuditManager/Models/GetSettingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[GetSettingsError](src/AmazonAuditManager/Errors/GetSettingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;GetSettingsResponse, GetSettingsError&gt;&gt; GetSettingsAsResult(GetSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4051,6 +5707,30 @@ catch (ApiException<UpdateSettingsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.SettingsApi.UpdateSettingsAsResult(new UpdateSettingsRequest());
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type UpdateSettingsResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4069,6 +5749,8 @@ catch (ApiException<UpdateSettingsError> ex)
 **OnSuccess**: <code>[UpdateSettingsResponse](src/AmazonAuditManager/Models/UpdateSettingsResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[UpdateSettingsError](src/AmazonAuditManager/Errors/UpdateSettingsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;UpdateSettingsResponse, UpdateSettingsError&gt;&gt; UpdateSettingsAsResult(UpdateSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4124,6 +5806,33 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    ResourceArn = "some example string",
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type ListTagsForResourceResponse
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4142,6 +5851,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: <code>[ListTagsForResourceResponse](src/AmazonAuditManager/Models/ListTagsForResourceResponse.cs)</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonAuditManager/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;ListTagsForResourceResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4190,6 +5901,30 @@ catch (ApiException<TagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.TagResourceAsResult(new TagResourceRequest { ResourceArn = "some example string" });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4208,6 +5943,8 @@ catch (ApiException<TagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[TagResourceError](src/AmazonAuditManager/Errors/TagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, TagResourceError&gt;&gt; TagResourceAsResult(TagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4260,6 +5997,34 @@ catch (ApiException<UntagResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Tags.UntagResourceAsResult(new UntagResourceRequest
+{
+    ResourceArn = "some example string",
+    TagKeys = ["some example string"],
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetResponse(out var response))
+{
+    // TODO: Handle 'response' of type IReadOnlyDictionary<string, JsonElement>
+}
+else if (result.TryGetError(out var error))
+{
+    if (error.TryGetValidationExceptionModel(out var payload))
+    {
+        // TODO: Handle 'payload' of type ValidationExceptionModel
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4278,6 +6043,8 @@ catch (ApiException<UntagResourceError> ex)
 **OnSuccess**: <code>IReadOnlyDictionary&lt;string, JsonElement&gt;</code>
 
 **OnError**: <code>[ApiException](src/AmazonAuditManager/Core/Exceptions/ApiException.cs)&lt;[UntagResourceError](src/AmazonAuditManager/Errors/UntagResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;IReadOnlyDictionary&lt;string, JsonElement&gt;, UntagResourceError&gt;&gt; UntagResourceAsResult(UntagResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

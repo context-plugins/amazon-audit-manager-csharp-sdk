@@ -12,6 +12,7 @@ Accessor: `client.SettingsApi` · Source: `src/AmazonAuditManager/Api/SettingsAp
 - **Signature**: `GetSettings(GetSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `Attribute`
 - **Returns**: `GetSettingsResponse`
+- **Result**: `Task<ApiResult<GetSettingsResponse, GetSettingsError>> GetSettingsAsResult(GetSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetSettingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -29,6 +30,7 @@ Accessor: `client.SettingsApi` · Source: `src/AmazonAuditManager/Api/SettingsAp
 - **Auth**: `options.Sigv4`
 - **Signature**: `UpdateSettings(UpdateSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Returns**: `UpdateSettingsResponse`
+- **Result**: `Task<ApiResult<UpdateSettingsResponse, UpdateSettingsError>> UpdateSettingsAsResult(UpdateSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSettingsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

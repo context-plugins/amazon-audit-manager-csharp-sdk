@@ -12,6 +12,7 @@ Accessor: `client.Delegations` · Source: `src/AmazonAuditManager/Api/Delegation
 - **Signature**: `BatchCreateDelegationByAssessment(BatchCreateDelegationByAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssessmentId`
 - **Returns**: `BatchCreateDelegationByAssessmentResponse`
+- **Result**: `Task<ApiResult<BatchCreateDelegationByAssessmentResponse, BatchCreateDelegationByAssessmentApiError>> BatchCreateDelegationByAssessmentAsResult(BatchCreateDelegationByAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchCreateDelegationByAssessmentApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -32,6 +33,7 @@ Accessor: `client.Delegations` · Source: `src/AmazonAuditManager/Api/Delegation
 - **Signature**: `BatchDeleteDelegationByAssessment(BatchDeleteDelegationByAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `AssessmentId`
 - **Returns**: `BatchDeleteDelegationByAssessmentResponse`
+- **Result**: `Task<ApiResult<BatchDeleteDelegationByAssessmentResponse, BatchDeleteDelegationByAssessmentApiError>> BatchDeleteDelegationByAssessmentAsResult(BatchDeleteDelegationByAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchDeleteDelegationByAssessmentApiError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetResourceNotFoundException([NotNullWhen(true)] out ResourceNotFoundException? value)` [404] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -52,6 +54,7 @@ Accessor: `client.Delegations` · Source: `src/AmazonAuditManager/Api/Delegation
 - **Signature**: `GetDelegations(GetDelegationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Query params (wire ← C#)**: `nextToken` ← `NextToken`, `maxResults` ← `MaxResults`
 - **Returns**: `GetDelegationsResponse`
+- **Result**: `Task<ApiResult<GetDelegationsResponse, GetDelegationsError>> GetDelegationsAsResult(GetDelegationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetDelegationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetValidationExceptionModel([NotNullWhen(true)] out ValidationExceptionModel? value)` [400] · `TryGetAccessDeniedException([NotNullWhen(true)] out AccessDeniedException? value)` [403] · `TryGetInternalServerException([NotNullWhen(true)] out InternalServerException? value)` [500] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
